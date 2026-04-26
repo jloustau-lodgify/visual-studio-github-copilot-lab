@@ -1,0 +1,140 @@
+/* ===== Light Theme (default) ===== */
+:root,
+[data-theme="light"] {
+    --bg-color: #ffffff;
+    --text-color: #212529;
+    --link-color: #0071c1;
+    --sidebar-gradient-start: rgb(5, 39, 103);
+    --sidebar-gradient-end: #3a0647;
+    --nav-overlay-bg: rgba(0, 0, 0, 0.4);
+    --top-row-bg: #f7f7f7;
+    --top-row-border: #d6d5d5;
+    --card-bg: #ffffff;
+    --card-border: #dee2e6;
+    --btn-primary-bg: #1b6ec2;
+    --btn-primary-border: #1861ac;
+    --btn-primary-text: #ffffff;
+    --form-bg: #ffffff;
+    --form-border: #ced4da;
+    --form-color: #212529;
+    --error-ui-bg: lightyellow;
+}
+
+/* ===== Dark Theme ===== */
+[data-theme="dark"] {
+    --bg-color: #0d1117;
+    --text-color: #c9d1d9;
+    --link-color: #58a6ff;
+    --sidebar-gradient-start: #0a0e1a;
+    --sidebar-gradient-end: #1a0a24;
+    --nav-overlay-bg: rgba(0, 0, 0, 0.6);
+    --top-row-bg: #161b22;
+    --top-row-border: #30363d;
+    --card-bg: #161b22;
+    --card-border: #30363d;
+    --btn-primary-bg: #1f6feb;
+    --btn-primary-border: #1558c0;
+    --btn-primary-text: #ffffff;
+    --form-bg: #21262d;
+    --form-border: #30363d;
+    --form-color: #c9d1d9;
+    --error-ui-bg: #3b2020;
+}
+
+/* ===== Smooth Transitions ===== */
+html,
+body,
+.page,
+main,
+article,
+.sidebar,
+.card,
+.form-control,
+.form-select,
+input,
+select,
+textarea,
+button,
+a {
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                border-color 0.3s ease;
+}
+
+/* ===== Global theme colors ===== */
+html,
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+a,
+.btn-link {
+    color: var(--link-color);
+}
+
+.btn-primary {
+    color: var(--btn-primary-text);
+    background-color: var(--btn-primary-bg);
+    border-color: var(--btn-primary-border);
+}
+
+.form-control,
+.form-select {
+    background-color: var(--form-bg);
+    border-color: var(--form-border);
+    color: var(--form-color);
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-color: var(--card-border);
+    color: var(--text-color);
+}
+
+#blazor-error-ui {
+    background: var(--error-ui-bg);
+}
+
+/* ===== Theme Toggle Button ===== */
+.theme-toggle {
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    cursor: pointer;
+    padding: 0.2rem 0.45rem;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.theme-toggle:focus {
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 2px;
+}
+
+/* Show moon (🌙) in light mode — clicking will switch to dark */
+.theme-toggle .icon-sun {
+    display: none;
+}
+
+.theme-toggle .icon-moon {
+    display: inline;
+}
+
+/* Show sun (☀️) in dark mode — clicking will switch to light */
+[data-theme="dark"] .theme-toggle .icon-sun {
+    display: inline;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+    display: none;
+}
